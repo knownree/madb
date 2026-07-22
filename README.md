@@ -1,6 +1,6 @@
 # madb: Music Aesthetics Dataset and Benchark
 
-
+[![arXiv](https://img.shields.io/badge/arXiv-2607.06929-b31b1b.svg?logo=arxiv)](https://arxiv.org/abs/2607.06929)
 ## Audios, annotations, and model weights
 
 1730 audios and all annotations on our huggingface dataset: https://huggingface.co/datasets/sirui1/MADB-Dataset  
