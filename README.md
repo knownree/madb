@@ -25,7 +25,7 @@ download 'MADB_model_v1" from our huggingface model under this repo's directiona
 
 python code/to_wav.py --input_dir sample/sample_audio/ --output_dir muq/wav/ --mode muq  
 python code/muq_extractor.py --input_dir muq/wav/ --output_dir muq/emb/  
-python code/test.py --config code/muq_config.py --output_csv muq/result/test/test.csv
+python code/test.py --config code/muq_config.json --output_csv muq/result/test/test.csv
 
 
 
