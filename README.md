@@ -1,4 +1,4 @@
-# madb: Music Aesthetics Dataset and Benchark
+# madb: Music Aesthetics Dataset and Benchmark
 
 [![arXiv](https://img.shields.io/badge/arXiv-2607.06929-b31b1b.svg?logo=arxiv)](https://arxiv.org/abs/2607.06929)
 ## Audios, annotations, and model weights
@@ -21,7 +21,7 @@ conda install -c conda-forge ffmpeg  #sudo apt install ffmpeg
 
 
 ## Quick start with muq evaluation: 
-download 'MADB_model_v1" from our huggingface model under this repo's directionary.  
+download 'MADB_model_v1" from our huggingface model under this repo's directory.  
 
 python code/to_wav.py --input_dir sample/sample_audio/ --output_dir muq/wav/ --mode muq  
 python code/muq_extractor.py --input_dir muq/wav/ --output_dir muq/emb/  
@@ -83,8 +83,8 @@ python qwen_c.py --avg_csv data/annotation/song_avg_scores.csv   \
   --target_col avg_overall_score   \
   --input_mode audio_comment_tag
 
-  change --target_col to change dimension predict, and change the system prompt with the discription of dimensions in tabel 1 in paper.  
-  change --input_mode  from [audio_ony, comment_only, comment_tag, audio_comment, audio_comment_tag]  
+  change --target_col to change dimension predict, and change the system prompt with the description of dimensions in table 1 in paper.  
+  change --input_mode  from [audio_only, comment_only, comment_tag, audio_comment, audio_comment_tag]  
 
 
 ## Train steps(muq, clap without pretrain):
@@ -94,15 +94,15 @@ python qwen_c.py --avg_csv data/annotation/song_avg_scores.csv   \
    3.1 open muq_posttrain.py  
    3.2 change super parameters, which on the top of the code  
    3.3 run  
-  this code train 7 dimensions without 0 values, they have seperate transformer and mlp net, and will optimize seperately.  
+  this code train 7 dimensions without 0 values, they have separate transformer and mlp net, and will optimize separately.  
    3.4 open muq_train_single.py  
    3.5 change super parameters, include target dimension  
    3.6 run, and repeat 3.5 for other dimension  
- this code only train 1 dimension a time, during training, 0 calues will be ignored, so the samples are different for these 4 dimensions, arr.perc, arr.emo, sing.skill, soung.eff  
+ this code only train 1 dimension a time, during training, 0 values will be ignored, so the samples are different for these 4 dimensions, arr.perc, arr.emo, sing.skill, sound.eff  
 
 ## Train steps(clap with pretrain):
 1. change to wav  
-2. train with commments and tags  
+2. train with comments and tags  
    2.1 open clap_pretrain.py  
    2.2 change super parameters, like USE_TAGS = False, FINETUNE_TEXT_ENCODER = False, FINETUNE_AUDIO_ENCODER = True  
    2.3 run  
